@@ -56,6 +56,8 @@
   .desc{font-size:13.5px;color:var(--soft);font-weight:600;margin-top:1px}
   .price{font-family:"Lilita One",Nunito,sans-serif;font-size:22px;color:var(--red);white-space:nowrap;text-align:right}
 
+  .extras{margin:10px 0 2px;padding:10px 12px;background:#fdecec;border-radius:12px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.5}
+  .extras b{color:var(--red)}
   footer{text-align:center;margin-top:28px}
   .tek{font-family:Pacifico,cursive;font-size:38px;line-height:1.2;color:var(--ink)}
   .tek span{color:var(--red)}
@@ -95,12 +97,12 @@
 {
 /* ===== MENI – izmjene radi ovdje (naziv, opis, cijena u €, ikona) ===== */
 const MENU = [
-  { id:"hrana", title:"Hrana", items:[
-    {name:"Hamburger", price:5.00, icon:"burger"},
-    {name:"Cheeseburger", price:5.00, icon:"burger"},
-    {name:"Bacon burger", price:7.00, icon:"burger"},
-    {name:"Miki burger", price:8.50, icon:"burger"},
-    {name:"Kobasica", price:6.00, icon:"sausage"},
+  { id:"hrana", title:"Hrana", note:"<b>Salata po želji:</b> zelena salata, rajčica, kiseli krastavci<br><b>Umaci:</b> kečap, majoneza, BBQ, hambi umak, senf", items:[
+    {name:"Hamburger", price:5.00, icon:"burger", desc:"Pljeskavica, pecivo"},
+    {name:"Cheeseburger", price:5.00, icon:"burger", desc:"Pljeskavica, pecivo, sir"},
+    {name:"Bacon burger", price:7.00, icon:"burger", desc:"Pljeskavica, pecivo, sir, slanina"},
+    {name:"Miki burger", price:8.50, icon:"burger", desc:"2× pljeskavica, pecivo, sir, slanina, pečena paprika"},
+    {name:"Kobasica", price:6.00, icon:"sausage", desc:"Može s kupusom i prženim lukom"},
     {name:"Hot dog", price:4.00, icon:"hotdog"},
     {name:"Bubble waffle", price:5.00, icon:"waffle"},
     {name:"Pommes", price:3.00, icon:"fries", desc:"Pomfrit"},
@@ -125,7 +127,7 @@ const eur = n => n.toFixed(2).replace(".", ",") + " €";
 document.getElementById("menu").innerHTML = MENU.map(s => `
   <section id="${s.id}">
     <h2>${esc(s.title)}</h2>
-    <div class="card">${s.items.map(it => `
+    <div class="card">${s.note?`<div class="extras">${s.note}</div>`:""}${s.items.map(it => `
       <div class="item">
         <span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">${SVG[it.icon]||SVG.shot}</svg></span>
         <div><div class="name">${esc(it.name)}</div>${it.desc?`<div class="desc">${esc(it.desc)}</div>`:""}</div>
